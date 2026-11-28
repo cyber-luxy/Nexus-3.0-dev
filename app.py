@@ -217,7 +217,9 @@ def login_required(fn):
 from collections import defaultdict as _defaultdict, deque as _deque
 
 _security_buckets = _defaultdict(_deque)
-_DUMMY_PASSWORD_HASH = generate_password_hash("nexus-dummy-password")
+_DUMMY_PASSWORD_HASH = generate_password_hash(
+    "nexus-dummy-password", method="pbkdf2:sha256:100000"
+)
 
 
 def security_throttled(key, max_hits, window_seconds, record=True):
@@ -242,6 +244,40 @@ def security_throttled(key, max_hits, window_seconds, record=True):
         bucket.append(now)
 
     return False
+
+
+# ---------------------------------------------------------
+# Senhas em PBKDF2: verificado igual no Render e no Cloudflare Worker
+# ---------------------------------------------------------
+PW_METHOD = "pbkdf2:sha256:100000"
+
+
+def hash_password(password):
+    return generate_password_hash(password, method=PW_METHOD)
+
+
+def _upgrade_password_hash(user, password):
+    """ApÃ³s um login correto, troca hash scrypt antigo por PBKDF2."""
+    try:
+        stored = str(user["password_hash"])
+        if stored.startswith("pbkdf2:sha256:"):
+            try:
+                if int(stored.split("$", 1)[0].split(":")[2]) <= 100000:
+                    return
+            except (IndexError, ValueError):
+                pass
+
+        from reset_database import connect_reset_db
+
+        with connect_reset_db() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "UPDATE nexus_users SET password_hash = %s, "
+                    "updated_at = NOW() WHERE id = %s",
+                    (hash_password(password), user["id"]),
+                )
+    except Exception:
+        app.logger.exception("[NEXUS AUTH] NÃ£o foi possÃ­vel migrar o hash da senha")
 
 
 def client_ip():
@@ -586,7 +622,7 @@ def auth_register():
         user = database.create_user(
             username=username,
             email=email,
-            password_hash=generate_password_hash(password),
+            password_hash=hash_password(password),
             is_admin=first_user,
         )
     except Exception as exc:
@@ -667,6 +703,7 @@ def auth_login():
             "error": "Banco de dados temporariamente indisponível. Tente novamente."
         }), 503
 
+    _upgrade_password_hash(user, password)
     _security_buckets.pop(("login-fail", email), None)
 
     session.clear()
@@ -704,7 +741,8 @@ def auth_guest():
     try:
         guest = database.create_guest_user(
             password_hash=generate_password_hash(
-                os.urandom(32).hex()
+                os.urandom(32).hex(),
+                method="pbkdf2:sha256:1000",
             ),
             ttl_hours=24,
         )
@@ -829,7 +867,7 @@ def reset_password():
     try:
         changed = consume_password_reset(
             token,
-            generate_password_hash(password)
+            hash_password(password)
         )
 
     except Exception:

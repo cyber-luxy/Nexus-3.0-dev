@@ -28,3 +28,13 @@ erro-nexus.txt
 __pycache__/
 .venv/
 venv/
+
+# Cloudflare Worker: dependencias e cache locais
+cloudflare-test/python_modules/
+cloudflare-test/.wrangler/
+cloudflare-test/.venv*/
+cloudflare-test/node_modules/
+
+# downloads soltos
+files/
+files.zip
