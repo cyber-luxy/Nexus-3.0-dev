@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="theme-color"
+        content="#08080b"
+    >
+
+    <meta
+        name="description"
+        content="NEXUS — Inteligência Artificial criada por WiD3X."
+    >
+
+    <title>NEXUS</title>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/nexus-logo.png') }}">
+
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/neural-core.css') }}?v=2">
+
+</head>
+
+<body>
+
+<div id="app">
+    <!-- NEXUS NEURAL SPLASH -->
+    <div id="nexus-splash" class="nexus-splash"
+         role="status" aria-live="polite">
+
+        <div class="nexus-splash-center">
+
+    <div class="nexus-orbit nexus-orbit--splash" aria-hidden="true">
+        <div class="neural-sphere neural-sphere--one">
+            <span class="neural-ring neural-ring--x"></span>
+            <span class="neural-ring neural-ring--y"></span>
+            <span class="neural-ring neural-ring--z"></span>
+            <span class="neural-sphere-glint"></span>
+        </div>
+
+        <div class="neural-sphere neural-sphere--two">
+            <span class="neural-ring neural-ring--x"></span>
+            <span class="neural-ring neural-ring--y"></span>
+            <span class="neural-ring neural-ring--z"></span>
+            <span class="neural-sphere-glint"></span>
+        </div>
+
+        <span class="neural-bridge"></span>
+        <span class="neural-core"></span>
+    </div>
+
+            <div class="nexus-splash-brand">NEXUS</div>
+            <div class="nexus-splash-caption">
+                NEURAL SYSTEM INITIALIZING
+            </div>
+
+            <div class="nexus-splash-progress">
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         LOGIN / CADASTRO
+    ====================================================== -->
+
+    <section
+        id="auth-screen"
+        class="auth-screen hidden"
+    >
+        <div class="auth-background">
+            <div class="auth-glow auth-glow-one"></div>
+            <div class="auth-glow auth-glow-two"></div>
+
+    <div class="nexus-orbit nexus-orbit--auth" aria-hidden="true">
+        <div class="neural-sphere neural-sphere--one">
+            <span class="neural-ring neural-ring--x"></span>
+            <span class="neural-ring neural-ring--y"></span>
+            <span class="neural-ring neural-ring--z"></span>
+            <span class="neural-sphere-glint"></span>
+        </div>
+
+        <div class="neural-sphere neural-sphere--two">
+            <span class="neural-ring neural-ring--x"></span>
+            <span class="neural-ring neural-ring--y"></span>
+            <span class="neural-ring neural-ring--z"></span>
+            <span class="neural-sphere-glint"></span>
+        </div>
+
+        <span class="neural-bridge"></span>
+        <span class="neural-core"></span>
+    </div>
+
+        </div>
+
+        <div class="auth-card">
+
+            <div class="auth-brand">
+                <img
+                    src="{{ url_for('static', filename='img/nexus-logo.png') }}"
+                    alt="NEXUS"
+                    class="nexus-logo-img login-logo-img"
+                >
+
+                <div>
+                    <strong>NEXUS</strong>
+                    <span>Inteligência Artificial</span>
+                </div>
+            </div>
+
+            <div class="auth-heading">
+                <div class="eyebrow">
+                    NEXUS • INTELIGÊNCIA BRASILEIRA
+                </div>
+
+                <h1 id="auth-title">
+                    Bem-vindo
+                </h1>
+
+                <p id="auth-description">
+                    Entre na sua conta para continuar.
+                </p>
+            </div>
+
+            <form
+                id="login-form"
+                class="auth-form"
+                autocomplete="on"
+            >
+                <label>
+                    <span>E-mail</span>
+
+                    <input
+                        id="login-email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="seu@email.com"
+                        required
+                    >
+                </label>
+
+                <label>
+                    <span>Senha</span>
+
+                    <input
+                        id="login-password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Sua senha"
+                        required
+                    >
+                </label>
+
+                <button
+                    type="submit"
+                    class="primary-button auth-submit"
+                >
+                    Entrar
+                </button>
+            
+                <div
+                    class="auth-guest-entry"
+                    style="margin-top:18px;text-align:center;"
+                >
+                    <div
+                        style="display:flex;align-items:center;gap:12px;margin:14px 0;color:rgba(190,185,215,.65);font-size:11px;"
+                    >
+                        <span style="height:1px;flex:1;background:rgba(190,185,215,.2);"></span>
+                        OU
+                        <span style="height:1px;flex:1;background:rgba(190,185,215,.2);"></span>
+                    </div>
+
+                    <button
+                        id="guest-login-button"
+                        type="button"
+                        style="width:100%;padding:13px 16px;border-radius:12px;background:rgba(135,105,220,.10);border:1px solid rgba(165,140,255,.5);color:#e8e0ff;font-weight:600;cursor:pointer;"
+                    >
+                        Entrar sem fazer conta
+                    </button>
+
+                    <p style="margin:9px 0 0;font-size:11px;color:rgba(190,185,215,.7);">
+                        Acesso temporário por até 24 horas. Sem cadastro.
+                    </p>
+                </div>
+</form>
+
+
+            <!-- RECUPERACAO DE SENHA -->
+
+            <button
+                id="forgot-password-button"
+                type="button"
+                class="auth-switch"
+            >
+                Esqueci minha senha?
+            </button>
+
+            <form
+                id="forgot-password-form"
+                class="auth-form hidden"
+            >
+                <label>
+                    <span>E-mail cadastrado</span>
+                    <input
+                        id="forgot-password-email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="seu@email.com"
+                        required
+                    >
+                </label>
+
+                <button
+                    type="submit"
+                    class="primary-button auth-submit"
+                >
+                    Enviar link de recuperação
+                </button>
+            </form>
+
+            <form
+                id="reset-password-form"
+                class="auth-form hidden"
+            >
+                <label>
+                    <span>Nova senha</span>
+                    <input
+                        id="reset-new-password"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="128"
+                        placeholder="Mínimo de 8 caracteres"
+                        required
+                    >
+                </label>
+
+                <button
+                    type="submit"
+                    class="primary-button auth-submit"
+                >
+                    Salvar nova senha
+                </button>
+            </form>
+
+            <form
+                id="register-form"
+                class="auth-form hidden"
+                autocomplete="on"
+            >
+                <label>
+                    <span>Nome</span>
+
+                    <input
+                        id="register-name"
+                        type="text"
+                        autocomplete="username"
+                        maxlength="40"
+                        placeholder="Como devemos chamar você?"
+                        required
+                    >
+                </label>
+
+                <label>
+                    <span>E-mail</span>
+
+                    <input
+                        id="register-email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="seu@email.com"
+                        required
+                    >
+                </label>
+
+                <label>
+                    <span>Senha</span>
+
+                    <input
+                        id="register-password"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        placeholder="Mínimo de 8 caracteres"
+                        required
+                    >
+                </label>
+
+                <button
+                    type="submit"
+                    class="primary-button auth-submit"
+                >
+                    Criar conta
+                </button>
+            </form>
+
+            <p
+                id="auth-error"
+                class="auth-error hidden"
+            ></p>
+
+            <button
+                id="auth-switch"
+                class="auth-switch"
+                type="button"
+            >
+                Não tem uma conta?
+                <strong>Criar conta</strong>
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         APLICAÇÃO
+    ====================================================== -->
+
+    <div
+        id="main-app"
+        class="main-app hidden"
+    >
+        <!-- NEXUS NEURAL WALLPAPER -->
+        <div class="nexus-wallpaper" aria-hidden="true">
+
+    <div class="nexus-orbit nexus-orbit--wallpaper" aria-hidden="true">
+        <div class="neural-sphere neural-sphere--one">
+            <span class="neural-ring neural-ring--x"></span>
+            <span class="neural-ring neural-ring--y"></span>
+            <span class="neural-ring neural-ring--z"></span>
+            <span class="neural-sphere-glint"></span>
+        </div>
+
+        <div class="neural-sphere neural-sphere--two">
+            <span class="neural-ring neural-ring--x"></span>
+            <span class="neural-ring neural-ring--y"></span>
+            <span class="neural-ring neural-ring--z"></span>
+            <span class="neural-sphere-glint"></span>
+        </div>
+
+        <span class="neural-bridge"></span>
+        <span class="neural-core"></span>
+    </div>
+
+        </div>
+
+
+        <!-- =================================================
+             MOBILE HEADER
+        ================================================== -->
+
+        <header id="mobile-header">
+
+            <button
+                id="menu-button"
+                class="icon-button"
+                aria-label="Abrir menu"
+            >
+                ☰
+            </button>
+
+            <button
+                id="mobile-brand"
+                class="mobile-brand"
+            >
+                NEXUS
+            </button>
+
+            <button
+                id="mobile-new"
+                class="icon-button"
+                aria-label="Nova conversa"
+            >
+                ＋
+            </button>
+
+        </header>
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside id="sidebar">
+
+            <div class="sidebar-top">
+
+                <div class="brand-row">
+
+                    <button
+                        id="brand-button"
+                        class="brand"
+                    >
+                        <img
+                            src="{{ url_for('static', filename='img/nexus-logo.png') }}"
+                            alt="NEXUS"
+                            class="nexus-logo-img sidebar-logo-img"
+                        >
+
+                        <div class="brand-copy">
+                            <strong>NEXUS</strong>
+                            <span>
+                                Inteligência Artificial
+                            </span>
+                        </div>
+                    </button>
+
+                    <button
+                        id="sidebar-collapse"
+                        class="icon-button sidebar-collapse"
+                        title="Recolher menu"
+                    >
+                        ‹
+                    </button>
+
+                </div>
+
+
+                <button
+                    id="new-chat"
+                    class="new-chat-button"
+                >
+                    <span class="new-chat-icon">
+                        ＋
+                    </span>
+
+                    <span>
+                        Nova conversa
+                    </span>
+                </button>
+
+
+                <nav class="main-navigation">
+
+                    <button
+                        class="nav-button active"
+                        data-page="chat"
+                    >
+                        <span class="nav-icon">
+                            ◇
+                        </span>
+
+                        <span>
+                            Conversas
+                        </span>
+                    </button>
+
+                    <button
+                        class="nav-button"
+                        data-page="projects"
+                    >
+                        <span class="project-glyph">
+                            ◆
+                        </span>
+
+                        <span>
+                            Projetos
+                        </span>
+                    </button>
+
+                    <button
+                        class="nav-button"
+                        data-page="memories"
+                    >
+                        <span class="nav-icon">
+                            ◉
+                        </span>
+
+                        <span>
+                            Memórias
+                        </span>
+
+                        <span
+                            id="memory-count-badge"
+                            class="nav-badge"
+                        >
+                            0
+                        </span>
+                    </button>
+
+                    <button
+                        class="nav-button"
+                        data-page="tools"
+                    >
+                        <span class="nav-icon">
+                            ◈
+                        </span>
+
+                        <span>
+                            Ferramentas
+                        </span>
+                    </button>
+
+                    <button
+                        class="nav-button"
+                        data-page="device"
+                    >
+                        <span class="nav-icon">
+                            ▣
+                        </span>
+
+                        <span>
+                            Dispositivo
+                        </span>
+                    </button>
+
+                    <button
+                        class="nav-button"
+                        data-page="status"
+                    >
+                        <span class="nav-icon">
+                            ◎
+                        </span>
+
+                        <span>
+                            Sistema
+                        </span>
+                    </button>
+
+                
+                    <button class="nav-button" data-page="reminders" type="button">
+                        <span class="nav-icon">◷</span>
+                        <span>Lembretes</span>
+                    </button>
+                    <button class="nav-button" data-page="billing" type="button">
+                        <span class="nav-icon">◈</span>
+                        <span>Plano e uso</span>
+                    </button>
+</nav>
+
+            </div>
+
+
+            <div class="sidebar-middle">
+
+                <div class="history-heading">
+
+                    <span>
+                        Histórico
+                    </span>
+
+                    <button
+                        id="refresh-conversations"
+                        class="mini-button"
+                        title="Atualizar"
+                    >
+                        ↻
+                    </button>
+
+                </div>
+
+                <div class="conversation-search-wrap">
+                    <input
+                        id="conversation-search"
+                        type="search"
+                        placeholder="Buscar conversas..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div
+                    id="conversation-list"
+                    class="conversation-list"
+                ></div>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <button
+                    id="system-pill"
+                    class="system-pill"
+                    data-page="status"
+                >
+                    <span
+                        id="sidebar-status-light"
+                        class="status-light"
+                    ></span>
+
+                    <span class="system-pill-copy">
+                        <strong
+                            id="sidebar-status-title"
+                        >
+                            NEXUS
+                        </strong>
+
+                        <small
+                            id="sidebar-status-subtitle"
+                        >
+                            Verificando sistema...
+                        </small>
+                    </span>
+                </button>
+
+
+                <div class="account-card">
+
+                    <div
+                        id="account-avatar"
+                        class="account-avatar"
+                    >
+                        N
+                    </div>
+
+                    <div class="account-info">
+                        <strong
+                            id="account-name"
+                        >
+                            Usuário
+                        </strong>
+
+                        <span
+                            id="account-email"
+                        ></span>
+                    </div>
+
+                    <button
+                        id="logout-button"
+                        class="icon-button"
+                        title="Sair"
+                    >
+                        ↪
+                    </button>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <div id="sidebar-overlay"></div>
+
+
+        <!-- =================================================
+             CONTEÚDO PRINCIPAL
+        ================================================== -->
+
+        <main id="content">
+
+            <!-- =============================================
+                 CHAT
+            ============================================== -->
+
+            <section
+                id="page-chat"
+                class="page active"
+            >
+
+                <header id="chat-header">
+
+                    <div class="chat-header-left">
+
+                        <button
+                            id="desktop-sidebar-open"
+                            class="icon-button hidden"
+                        >
+                            ☰
+                        </button>
+
+                        <div>
+                            <h2 id="chat-title">
+                                Nova conversa
+                            </h2>
+
+                            <div class="chat-subtitle-row">
+                                <span
+                                    id="chat-state-dot"
+                                    class="chat-state-dot"
+                                ></span>
+
+                                <span
+                                    id="chat-subtitle"
+                                >
+                                    NEXUS pronta
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="chat-header-actions">
+
+                        <button
+                            id="rename-chat"
+                            class="header-action"
+                            title="Renomear conversa"
+                        >
+                            ✎
+                        </button>
+
+                        <button
+                            id="device-shortcut"
+                            class="header-action"
+                            title="Informações do dispositivo"
+                        >
+                            ▣
+                        </button>
+
+                        <button
+                            id="screen-shortcut"
+                            class="header-action"
+                            title="Capturar tela"
+                        >
+                            ◫
+                        </button>
+
+                    </div>
+
+                </header>
+
+
+                <div
+                    id="messages"
+                    class="messages"
+                >
+
+                    <div
+                        id="welcome"
+                        class="welcome"
+                    >
+
+                        <div
+                            id="welcome-screen"
+                            class="welcome-screen"
+                        >
+
+                        <div class="welcome-symbol">
+                            <img
+                                src="{{ url_for('static', filename='img/nexus-logo.png') }}"
+                                alt="NEXUS 3.0"
+                                class="nexus-logo-img welcome-logo-img"
+                            >
+                        </div>
+
+                            <div class="eyebrow">
+                                NEXUS • INTELIGÊNCIA BRASILEIRA
+                            </div>
+
+                            <h1>
+                                Como posso ajudar?
+                            </h1>
+
+                            <p>
+                                Converse, programe, crie,
+                                analise e desenvolva suas ideias
+                                com a Nexus.
+                            </p>
+
+
+                            <div class="suggestions">
+
+                                <button
+                                    class="suggestion-card"
+                                    data-prompt="Me ajude a criar um projeto novo."
+                                >
+                                    <strong>
+                                        Criar projeto
+                                    </strong>
+
+                                    <span>
+                                        Transforme uma ideia em
+                                        algo real.
+                                    </span>
+                                </button>
+
+
+                                <button
+                                    class="suggestion-card"
+                                    data-prompt="Me ajude com programação."
+                                >
+                                    <strong>
+                                        Programação
+                                    </strong>
+
+                                    <span>
+                                        Código, bugs e novas
+                                        funcionalidades.
+                                    </span>
+                                </button>
+
+
+                                <button
+                                    class="suggestion-card"
+                                    data-prompt="Analise as informações do meu dispositivo."
+                                >
+                                    <strong>
+                                        Meu dispositivo
+                                    </strong>
+
+                                    <span>
+                                        Veja informações disponíveis
+                                        deste dispositivo.
+                                    </span>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="jump-bottom"
+                    class="jump-bottom hidden"
+                    title="Ir para o final"
+                >
+                    ↓
+                </button>
+
+
+                <!-- =========================================
+                     COMPOSER
+                ========================================== -->
+
+                <div
+                    id="composer-wrapper"
+                    class="composer-wrapper"
+                >
+
+                    <div
+                        id="image-preview"
+                        class="image-preview hidden"
+                    >
+                        <img
+                            id="preview-image"
+                            alt="Imagem anexada"
+                        >
+
+                        <button
+                            id="remove-image"
+                            type="button"
+                        >
+                            ×
+                        </button>
+                    </div>
+
+
+                    <div
+                        id="composer"
+                        class="composer"
+                    >
+
+                        <button
+                            id="attach-button"
+                            class="composer-button"
+                            type="button"
+                            title="Adicionar imagem"
+                        >
+                            ＋
+                        </button>
+
+                        <textarea
+                            id="message-input"
+                            rows="1"
+                            maxlength="16000"
+                            placeholder="Mensagem para a Nexus..."
+                        ></textarea>
+
+                        <button
+                            id="capture-button"
+                            class="composer-button"
+                            type="button"
+                            title="Capturar tela"
+                        >
+                            ◫
+                        </button>
+
+                        <button
+                            id="send-button"
+                            class="send-button"
+                            type="button"
+                            title="Enviar"
+                        >
+                            ↑
+                        </button>
+
+                    </div>
+
+
+                    <div class="composer-footer">
+
+                        <span id="composer-status">
+                            NEXUS pode cometer erros.
+                        </span>
+
+                        <span id="character-counter">
+                            0 / 16000
+                        </span>
+
+                    </div>
+
+
+                    <input
+                        id="file-input"
+                        type="file"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 PROJETOS
+            ============================================== -->
+
+            <section
+                id="page-projects"
+                class="page"
+            >
+
+                <div class="page-shell">
+
+                    <div class="page-heading">
+
+                        <div>
+                            <div class="eyebrow">
+                                WORKSPACE
+                            </div>
+
+                            <h1>
+                                Projetos
+                            </h1>
+
+                            <p>
+                                Organize conversas e instruções
+                                por projeto.
+                            </p>
+                        </div>
+
+                        <button
+                            id="add-project"
+                            class="primary-button"
+                        >
+                            + Novo projeto
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="project-list"
+                        class="card-grid"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 MEMÓRIAS
+            ============================================== -->
+
+            <section
+                id="page-memories"
+                class="page"
+            >
+
+                <div class="page-shell">
+
+                    <div class="page-heading">
+
+                        <div>
+                            <div class="eyebrow">
+                                MEMÓRIA PERMANENTE
+                            </div>
+
+                            <h1>
+                                Memórias
+                            </h1>
+
+                            <p>
+                                Informações que a Nexus pode
+                                utilizar em conversas futuras.
+                            </p>
+                        </div>
+
+                        <button
+                            id="add-memory"
+                            class="primary-button"
+                        >
+                            + Adicionar
+                        </button>
+
+                    </div>
+
+
+                    <div class="search-box">
+                        <input
+                            id="memory-search"
+                            type="search"
+                            placeholder="Buscar memórias..."
+                        >
+                    </div>
+
+
+                    <div
+                        id="memory-summary"
+                        class="summary-card"
+                    >
+                        Nenhuma memória carregada.
+                    </div>
+
+
+                    <div
+                        id="memory-list"
+                        class="memory-list"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 FERRAMENTAS
+            ============================================== -->
+
+            <section
+                id="page-tools"
+                class="page"
+            >
+
+                <div class="page-shell">
+
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">
+                                NEXUS TOOLS
+                            </div>
+
+                            <h1>
+                                Ferramentas
+                            </h1>
+
+                            <p>
+                                Atalhos para recursos da Nexus.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="card-grid">
+
+                        <button
+                            id="tool-screen"
+                            class="feature-card"
+                        >
+                            <span class="feature-icon">
+                                ◫
+                            </span>
+
+                            <strong>
+                                Capturar tela
+                            </strong>
+
+                            <span>
+                                Compartilhe sua tela atual
+                                com a Nexus.
+                            </span>
+                        </button>
+
+
+                        <button
+                            id="tool-device"
+                            class="feature-card"
+                        >
+                            <span class="feature-icon">
+                                ▣
+                            </span>
+
+                            <strong>
+                                Dispositivo
+                            </strong>
+
+                            <span>
+                                Veja os dados disponíveis
+                                deste navegador.
+                            </span>
+                        </button>
+
+
+                        <button
+                            id="tool-memory"
+                            class="feature-card"
+                        >
+                            <span class="feature-icon">
+                                ◉
+                            </span>
+
+                            <strong>
+                                Memórias
+                            </strong>
+
+                            <span>
+                                Gerencie o que a Nexus
+                                pode lembrar.
+                            </span>
+                        </button>
+
+
+                        <button
+                            id="tool-new-chat"
+                            class="feature-card"
+                        >
+                            <span class="feature-icon">
+                                ＋
+                            </span>
+
+                            <strong>
+                                Nova conversa
+                            </strong>
+
+                            <span>
+                                Comece um novo contexto
+                                imediatamente.
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 DISPOSITIVO
+            ============================================== -->
+
+            <section
+                id="page-device"
+                class="page"
+            >
+
+                <div class="page-shell">
+
+                    <div class="page-heading">
+
+                        <div>
+                            <div class="eyebrow">
+                                DEVICE
+                            </div>
+
+                            <h1>
+                                Seu dispositivo
+                            </h1>
+
+                            <p>
+                                Informações disponibilizadas
+                                pelo navegador.
+                            </p>
+                        </div>
+
+                        <button
+                            id="ask-about-device"
+                            class="primary-button"
+                        >
+                            Perguntar à Nexus
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="device-grid"
+                        class="device-grid"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================================
+                 STATUS
+            ============================================== -->
+
+            <section
+                id="page-status"
+                class="page"
+            >
+
+                <div class="page-shell">
+
+                    <div class="page-heading">
+
+                        <div>
+                            <div class="eyebrow">
+                                SYSTEM
+                            </div>
+
+                            <h1>
+                                Status da Nexus
+                            </h1>
+
+                            <p>
+                                Estado do backend e desempenho.
+                            </p>
+                        </div>
+
+                        <button
+                            id="refresh-status"
+                            class="primary-button"
+                        >
+                            Atualizar
+                        </button>
+
+                    </div>
+
+
+                    <div class="status-hero">
+
+                        <div
+                            id="status-orb"
+                            class="status-orb"
+                        ></div>
+
+                        <div>
+                            <h2
+                                id="status-main-title"
+                            >
+                                Verificando...
+                            </h2>
+
+                            <p
+                                id="status-main-description"
+                            >
+                                Consultando a Nexus.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="status-grid">
+
+                        <div class="status-card">
+                            <span>IA</span>
+                            <strong id="status-ai">—</strong>
+                        </div>
+
+                        <div class="status-card">
+                            <span>Modelo</span>
+                            <strong id="status-model">—</strong>
+                        </div>
+
+                        <div class="status-card">
+                            <span>Banco</span>
+                            <strong id="status-db">—</strong>
+                        </div>
+
+                        <div class="status-card">
+                            <span>Memórias</span>
+                            <strong id="status-memory">—</strong>
+                        </div>
+
+                        <div class="status-card">
+                            <span>Primeiro token</span>
+                            <strong id="status-network">—</strong>
+                        </div>
+
+                        <div class="status-card">
+                            <span>Versão</span>
+                            <strong id="status-version">—</strong>
+                        </div>
+
+                        <div class="status-card">
+                            <span>API</span>
+                            <strong id="status-api">—</strong>
+                        </div>
+
+                        <div class="status-card">
+                            <span>Última verificação</span>
+                            <strong id="status-last-check">—</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        
+            <section id="page-billing" class="page billing-page" data-page-content="billing">
+                <header class="billing-heading">
+                    <h1>Plano e uso</h1>
+                    <p>Veja quanto você já usou e compare os planos da Nexus.</p>
+                </header>
+
+                <div id="billing-current" class="billing-card"></div>
+
+                <h2 class="billing-subtitle">Planos</h2>
+                <div id="billing-plans" class="billing-plans"></div>
+
+                <p class="billing-note">Os pagamentos ainda não estão ativos: em breve você poderá assinar por aqui. A geração e a edição de imagens e vídeos estão em desenvolvimento, e os créditos criativos passam a valer quando esses recursos chegarem ao chat.</p>
+            </section>
+
+            
+<section id="page-reminders" class="page reminders-page" data-page-content="reminders">
+                <header class="reminders-heading">
+                    <h1>Seus lembretes</h1>
+                    <p>Organize seus compromissos e deixe a Nexus ajudar você a não esquecer.</p>
+                    <button id="reminder-notifications" class="reminders-button" type="button">
+                        Ativar notificações do navegador
+                    </button>
+                </header>
+
+                <div class="reminders-stats">
+                    <div class="reminders-stat">
+                        <span>Total de lembretes</span>
+                        <strong id="reminders-total">0</strong>
+                    </div>
+                    <div class="reminders-stat">
+                        <span>Pendentes</span>
+                        <strong id="reminders-pending">0</strong>
+                    </div>
+                </div>
+
+                <div class="reminders-panel">
+                    <h2>Novo lembrete</h2>
+                    <form id="reminder-form">
+                        <div class="reminder-form-grid">
+                            <input id="reminder-content" type="text" maxlength="500"
+                                placeholder="O que você precisa lembrar?" required>
+                            <input id="reminder-date" type="date" required>
+                            <input id="reminder-time" type="time" required>
+                        </div>
+                        <button id="reminder-submit" class="reminders-button" type="submit">
+                            Criar lembrete
+                        </button>
+                        <small id="reminder-feedback" aria-live="polite"></small>
+                    </form>
+                </div>
+
+                <div class="reminders-panel">
+                    <div class="reminders-list-heading">
+                        <h2>Todos os lembretes</h2>
+                        <button id="reminders-refresh" type="button">Atualizar</button>
+                    </div>
+                    <div id="reminders-list">
+                        <p class="reminders-loading">Carregando...</p>
+                    </div>
+                </div>
+            </section>
+</main>
+
+
+        <!-- =================================================
+             MENU DA CONVERSA
+        ================================================== -->
+
+        <div
+            id="conversation-menu"
+            class="context-menu hidden"
+        >
+
+            <button id="conversation-menu-rename">
+                Renomear
+            </button>
+
+            <button
+                id="conversation-menu-delete"
+                class="danger-text"
+            >
+                Excluir
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             MODAL
+        ================================================== -->
+
+        <div
+            id="modal-backdrop"
+            class="modal-backdrop hidden"
+        >
+
+            <div
+                id="modal"
+                class="modal"
+            >
+
+                <button
+                    id="modal-close"
+                    class="modal-close"
+                >
+                    ×
+                </button>
+
+                <div
+                    id="modal-eyebrow"
+                    class="eyebrow"
+                >
+                    NEXUS
+                </div>
+
+                <h2 id="modal-title">
+                    Modal
+                </h2>
+
+                <div
+                    id="modal-content"
+                    class="modal-content"
+                ></div>
+
+                <div
+                    id="modal-actions"
+                    class="modal-actions"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TOAST
+        ================================================== -->
+
+        <div
+            id="toast-container"
+            class="toast-container"
+        >
+            <div
+                id="toast"
+                class="toast hidden"
+            ></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='js/app.js') }}"
+    defer
+></script>
+
+
+    <script src="{{ url_for('static', filename='js/neural-core.js') }}?v=2"></script>
+
+<script src="{{ url_for('static', filename='js/reminders.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/billing.js') }}" defer></script>
+</body>
+</html>

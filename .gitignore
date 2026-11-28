@@ -1,0 +1,30 @@
+# segredos
+.env
+.env.*
+!.env.example
+
+# backups e temporarios
+*.bak*
+*.backup*
+_backup_*/
+*.log
+hs_err_pid*
+
+# binarios e chaves do app Android
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+local.properties
+
+# diagnosticos e reparos locais
+NEXUS_REPARO_*.ps1
+NEXUS-DIAGNOSTICO.txt
+nexus-*.txt
+erro-nexus.txt
+*_atual.txt
+
+__pycache__/
+.venv/
+venv/

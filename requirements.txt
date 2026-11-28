@@ -1,0 +1,12 @@
+Flask>=3.1,<4
+gunicorn>=23,<24
+
+psycopg[binary]>=3.2,<4
+psycopg-pool>=3.2,<4
+
+google-genai>=2.28,<3
+
+python-dotenv>=1.0,<2
+Pillow>=11,<13
+
+groq>=0.33,<1

@@ -1,0 +1,31 @@
+name: Cloudflare validation
+
+on:
+  push:
+    branches:
+      - cloudflare-migration
+    paths:
+      - "cloudflare-test/**"
+      - ".github/workflows/cloudflare-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
+        with:
+          python-version: "3.13"
+          working-directory: cloudflare-test
+
+      - name: Validate Python Worker without deploying
+        working-directory: cloudflare-test
+        run: uv run pywrangler deploy --dry-run
