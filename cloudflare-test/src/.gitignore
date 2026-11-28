@@ -1,0 +1,9 @@
+/core/
+/_templates_bundle.py
+__pycache__/
+/app.py
+/database.py
+/nexus_ai.py
+/reset_database.py
+/password_reset.py
+/reset_email.py

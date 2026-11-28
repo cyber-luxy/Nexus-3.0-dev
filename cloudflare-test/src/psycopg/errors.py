@@ -1,0 +1,9 @@
+class Error(Exception): pass
+class DatabaseError(Error): pass
+class OperationalError(DatabaseError): pass
+class ProgrammingError(DatabaseError): pass
+class IntegrityError(DatabaseError): pass
+class UniqueViolation(IntegrityError): pass
+class ForeignKeyViolation(IntegrityError): pass
+class NotNullViolation(IntegrityError): pass
+class CheckViolation(IntegrityError): pass

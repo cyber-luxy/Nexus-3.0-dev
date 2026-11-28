@@ -1,18 +1,27 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "nexus-cloudflare-test",
-	"main": "src/worker.py",
-	"compatibility_date": "2026-11-10",
-	"compatibility_flags": [
-		"python_workers"
-	],
-	"vars": {
-		"NEXUS_TEST_BINDING": "teste-nexus-123"
-	},
-	"hyperdrive": [
-		{
-			"binding": "HYPERDRIVE",
-			"id": "0220dc98f71843a0968c6180d40f7a2e"
-		}
-	]
+    "$schema":  "node_modules/wrangler/config-schema.json",
+    "name":  "nexus-cloudflare-test",
+    "main":  "src/worker.py",
+    "compatibility_date":  "2026-11-10",
+    "compatibility_flags":  [
+                                "python_workers"
+                            ],
+    "vars":  {
+                 "NEXUS_TEST_BINDING":  "teste-nexus-123"
+             },
+    "hyperdrive":  [
+                       {
+                           "binding":  "HYPERDRIVE",
+                           "id":  "0220dc98f71843a0968c6180d40f7a2e"
+                       }
+                   ],
+    "assets":  {
+                   "directory":  "./public"
+               },
+    "r2_buckets":  [
+                       {
+                           "binding":  "MEDIA",
+                           "bucket_name":  "nexus-media"
+                       }
+                   ]
 }

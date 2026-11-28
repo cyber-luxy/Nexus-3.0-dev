@@ -54,7 +54,7 @@ class Default(WorkerEntrypoint):
         qs = parse_qs(url.query)
 
         try:
-            if path == "/":
+            if path == "/_rotas":
                 return Response.json({"rotas": [
                     "/hash?n=100000", "/hash-vector", "/hash-compat",
                     "/stream?n=5&delay=1", "/db",
@@ -87,10 +87,13 @@ class Default(WorkerEntrypoint):
             if path == "/ratelimit":
                 return Response.json(await self.route_ratelimit(qs))
 
-            return Response.json({"erro": "rota nao encontrada"}, status=404)
+            from flask_entry import handle
+            return await handle(request, self.env)
 
         except Exception as exc:
-            return Response.json({"erro": repr(exc)}, status=500)
+            import traceback
+            detalhe = traceback.format_exc() if url.hostname in ("127.0.0.1", "localhost") else None
+            return Response.json({"erro": repr(exc), "traceback": detalhe}, status=500)
 
     async def route_hash(self, qs):
         n = _int(qs, "n", 100_000, 1_000, 2_000_000)

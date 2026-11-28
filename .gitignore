@@ -38,3 +38,20 @@ cloudflare-test/node_modules/
 # downloads soltos
 files/
 files.zip
+
+# copias geradas por sincronizar_app.ps1
+cloudflare-test/src/app.py
+cloudflare-test/src/database.py
+cloudflare-test/src/nexus_ai.py
+cloudflare-test/src/core/
+cloudflare-test/src/templates/
+cloudflare-test/src/static/
+cloudflare-test/src/password_reset.py
+cloudflare-test/src/shared_rate_limit.py
+cloudflare-test/src/billing_admin.py
+
+cloudflare-test/.dev.vars
+
+*.bak
+cloudflare-test/.venv-workers/
+cloudflare-test/python_modules/
