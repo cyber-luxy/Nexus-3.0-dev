@@ -3726,7 +3726,7 @@ async function readStreamingResponse(response, onEvent) {
     let receivedText = false;
     let lastActivity = Date.now();
 
-    const INACTIVITY_LIMIT = 30000;
+    const INACTIVITY_LIMIT = 90000;
 
     async function processEvent(event) {
         if (!event || typeof event !== "object") {

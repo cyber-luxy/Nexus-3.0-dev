@@ -1,7 +1,10 @@
 {
     "$schema":  "node_modules/wrangler/config-schema.json",
     "name":  "nexus-cloudflare-test",
-    "main":  "src/worker.py", "observability": { "enabled": true },
+    "main":  "src/worker.py",
+    "observability":  {
+                          "enabled":  true
+                      },
     "compatibility_date":  "2026-11-10",
     "compatibility_flags":  [
                                 "python_workers"
@@ -17,5 +20,8 @@
                    ],
     "assets":  {
                    "directory":  "./public"
-               }
+               },
+    "placement":  {
+                      "mode":  "smart"
+                  }
 }

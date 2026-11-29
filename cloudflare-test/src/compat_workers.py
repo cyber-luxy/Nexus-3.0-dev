@@ -184,3 +184,28 @@ def _check(pwhash, password):
 
 _ws.generate_password_hash = _gen
 _ws.check_password_hash = _check
+
+
+# ---- urlopen em streaming -------------------------------------------------
+def _urlopen_stream(url, data=None, timeout=None, *args, **kwargs):
+    from _syncfetch import StreamResponse, sync_fetch_stream
+    if isinstance(url, urllib.request.Request):
+        full_url, method, body = url.full_url, url.get_method(), url.data
+        headers = dict(url.header_items())
+    else:
+        full_url, method, body, headers = url, "GET", None, {}
+    if data is not None:
+        body = data
+        if method == "GET":
+            method = "POST"
+    if not isinstance(timeout, (int, float)):
+        timeout = 30
+    status, hdrs, reader = sync_fetch_stream(method, full_url, headers, body, timeout)
+    resp = StreamResponse(reader, full_url, status, hdrs)
+    if status >= 400:
+        content = resp.read()
+        raise urllib.error.HTTPError(full_url, status, "HTTP %s" % status, hdrs, io.BytesIO(content))
+    return resp
+
+
+urllib.request.urlopen = _urlopen_stream
