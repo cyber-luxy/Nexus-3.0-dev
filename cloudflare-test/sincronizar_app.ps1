@@ -63,3 +63,7 @@ New-Item -ItemType Directory -Path (Join-Path $cf "public") -Force | Out-Null
 
 "py copiados: " + ($copiados -join ", ")
 "templates embutidos: " + (($linhas.Count) - 3)
+# limpeza: nada de backup nem .gitignore nos assets publicos
+Get-ChildItem (Join-Path $cf "public") -Recurse -Force -File |
+  Where-Object { $_.Name -match '\.(backup|bak)' -or $_.Name -eq '.gitignore' } |
+  Remove-Item -Force

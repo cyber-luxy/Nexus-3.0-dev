@@ -1,6 +1,11 @@
-"""fetch sincrono para Pyodide/Workers (usa JSPI via run_sync, como o workers.wsgi)."""
+"""fetch sincrono para Pyodide/Workers (JSPI via run_sync), com tempo por host."""
+import time
+from urllib.parse import urlsplit
+
 import js
 from pyodide.ffi import run_sync, to_js
+
+STATS = {}  # host -> [chamadas, ms]
 
 
 class FetchError(Exception):
@@ -8,6 +13,17 @@ class FetchError(Exception):
 
 
 def sync_fetch(method, url, headers=None, body=None, timeout=30):
+    host = urlsplit(url).hostname or "?"
+    t0 = time.perf_counter()
+    try:
+        return _fetch(method, url, headers, body, timeout)
+    finally:
+        s = STATS.setdefault(host, [0, 0])
+        s[0] += 1
+        s[1] += int((time.perf_counter() - t0) * 1000)
+
+
+def _fetch(method, url, headers, body, timeout):
     init = {"method": method.upper(), "headers": dict(headers or {})}
     if body is not None:
         init["body"] = body if isinstance(body, str) else to_js(bytes(body))

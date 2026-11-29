@@ -1,37 +1,38 @@
-"""Ponte Worker -> app Flask (WSGI). O app so e importado na primeira requisicao."""
+"""Ponte Worker -> app Flask (WSGI)."""
 import os
 import pathlib
-import re
 
-import compat_workers  # noqa: F401  (threading/urllib antes de importar o app)
+import compat_workers  # noqa: F401  (threading/urllib/pbkdf2 antes de importar o app)
+
+# Pre-carrega o que e pesado no nivel do modulo: o Python Workers tira um snapshot
+# de memoria no deploy, entao isso sai do caminho da primeira requisicao.
+try:
+    import flask  # noqa: F401
+    import jinja2  # noqa: F401
+    import werkzeug.routing  # noqa: F401
+    import werkzeug.security  # noqa: F401
+    import werkzeug.middleware.proxy_fix  # noqa: F401
+    import workers.wsgi  # noqa: F401
+    import PIL.Image  # noqa: F401
+except Exception as _exc:  # nunca derruba o Worker
+    print("[nexus] preload parcial:", repr(_exc))
 
 _app = None
 _store = None
 
-_FIXOS = ["NEXUS_ENV", "SECRET_KEY", "DATABASE_URL", "GROQ_API_KEY", "NEXUS_PROXY_HOPS",
-          "RESEND_API_KEY"]
-_PADRAO = re.compile(r"""(?:getenv|environ\.get|environ)\s*[\(\[]\s*['"]([A-Za-z_][A-Za-z0-9_]*)['"]""")
-
-
-def _nomes_de_env():
-    """Nomes de variaveis usados no codigo empacotado (os.getenv / os.environ)."""
-    nomes = set(_FIXOS)
-    raiz = os.path.dirname(os.path.abspath(__file__))
-    for pasta, _dirs, arquivos in os.walk(raiz):
-        for nome in arquivos:
-            if nome.endswith(".py") and not nome.startswith("_templates"):
-                try:
-                    with open(os.path.join(pasta, nome), encoding="utf-8") as f:
-                        nomes.update(_PADRAO.findall(f.read()))
-                except OSError:
-                    pass
-    return nomes
+# variaveis lidas pelo codigo (lista fixa: nada de varrer o bundle a cada cold start)
+_ENV = [
+    "AI_HORDE_API_KEY", "AI_HORDE_BASE_URL", "AI_HORDE_MODEL", "AI_HORDE_TIMEOUT",
+    "DATABASE_URL", "EMAILJS_PRIVATE_KEY", "EMAILJS_PUBLIC_KEY", "EMAILJS_SERVICE_ID",
+    "EMAILJS_TEMPLATE_ID", "GROQ_API_KEY", "NEXUS_DEBUG", "NEXUS_ENV",
+    "NEXUS_INIT_DB", "NEXUS_PROXY_HOPS", "NEXUS_PUBLIC_URL", "NEXUS_RATE_LIMIT",
+    "SECRET_KEY",
+]
 
 
 def _load_env(env):
-    """Copia bindings string (vars/secrets) do Worker para os.environ."""
     carregadas = []
-    for nome in sorted(_nomes_de_env()):
+    for nome in _ENV:
         try:
             valor = getattr(env, nome)
         except Exception:
@@ -67,9 +68,13 @@ def get_app(env):
                               ms.validate_media, ms.MAX_MEDIA_SIZE)
         ms.media_store = _store
 
+        # o schema ja existe no Neon: pula o init_db do import (NEXUS_INIT_DB=1 forca)
+        import database
+        if os.environ.get("NEXUS_INIT_DB") != "1":
+            database.init_db = lambda *a, **k: None
+
         from app import app as flask_app
 
-        # templates embutidos (o Worker nao le .html soltos)
         import jinja2
         from _templates_bundle import TEMPLATES
         flask_app.jinja_env.loader = jinja2.DictLoader(TEMPLATES)
@@ -78,9 +83,31 @@ def get_app(env):
     return _app
 
 
-async def handle(request, env):
+async def _handle_inner(request, env):
     from workers import wsgi
     app = get_app(env)
     if _store is not None:
         _store.bucket = getattr(env, "MEDIA", None)
     return await wsgi.fetch(app, request, env)
+
+_visto = False
+
+
+async def handle(request, env):
+    global _visto
+    import time
+    import _syncfetch
+    frio = not _visto
+    _visto = True
+    _syncfetch.STATS.clear()
+    t0 = time.perf_counter()
+    resp = await _handle_inner(request, env)
+    total = int((time.perf_counter() - t0) * 1000)
+    rede = "; ".join("%s:%dx/%dms" % (h[:18], c, ms) for h, (c, ms) in _syncfetch.STATS.items()) or "-"
+    try:
+        caminho = str(request.url).split("/", 3)[-1][:60]
+        print("[nexus] /%s total=%dms%s rede: %s" % (caminho, total, " (cold)" if frio else "", rede))
+        resp.headers.set("Server-Timing", 'app;dur=%d, net;desc="%s"' % (total, rede.replace('"', "'")))
+    except Exception:
+        pass
+    return resp

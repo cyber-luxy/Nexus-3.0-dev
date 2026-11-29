@@ -47,6 +47,12 @@ async def connect(env):
     )
 
 
+try:
+    import flask_entry  # noqa: F401  (preload do Flask no snapshot)
+except Exception as _exc:
+    print("preload falhou:", repr(_exc))
+
+
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
         url = urlparse(request.url)
@@ -87,6 +93,9 @@ class Default(WorkerEntrypoint):
             if path == "/ratelimit":
                 return Response.json(await self.route_ratelimit(qs))
 
+            if path == "/_diag":
+                import hashlib
+                return Response.json({"scrypt": hasattr(hashlib, "scrypt"), "pbkdf2": hasattr(hashlib, "pbkdf2_hmac")})
             from flask_entry import handle
             return await handle(request, self.env)
 

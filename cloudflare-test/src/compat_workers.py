@@ -160,3 +160,27 @@ def _pbkdf2_hmac(hash_name, password, salt, iterations, dklen=None):
 
 if not hasattr(hashlib, "pbkdf2_hmac"):
     hashlib.pbkdf2_hmac = _pbkdf2_hmac
+
+
+# ---- werkzeug: sem scrypt no Pyodide ------------------------------------
+import werkzeug.security as _ws
+
+_orig_gen = _ws.generate_password_hash
+_orig_check = _ws.check_password_hash
+
+
+def _gen(password, method="scrypt", *a, **k):
+    if str(method).startswith("scrypt") and not hasattr(hashlib, "scrypt"):
+        method = "pbkdf2:sha256:100000"
+    return _orig_gen(password, method, *a, **k)
+
+
+def _check(pwhash, password):
+    if isinstance(pwhash, str) and pwhash.startswith("scrypt:") and not hasattr(hashlib, "scrypt"):
+        print("[nexus] hash scrypt sem suporte no Worker: conta precisa migrar")
+        return False
+    return _orig_check(pwhash, password)
+
+
+_ws.generate_password_hash = _gen
+_ws.check_password_hash = _check
