@@ -57,3 +57,6 @@ cloudflare-test/.venv-workers/
 cloudflare-test/python_modules/
 
 cloudflare-test/public/
+
+cloudflare-test/tail.jsonl
+*.jsonl
